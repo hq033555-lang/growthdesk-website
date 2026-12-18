@@ -305,4 +305,42 @@ footer details{border:0;padding:0}
 .single{margin-top:36px}
 .single ul{list-style:none;padding:0;margin:12px 0 0;border-top:1px solid var(--line)}
 .single li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);color:var(--mut)}
-.single li b{color:var(--txt);white-space:nowrap}
+.single li b{color:var(--txt);white-space:nowrap}body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3,.logo,.kicker,.price{font-family:Sora,Inter,system-ui,sans-serif}
+h1,h2{font-weight:700;letter-spacing:-.02em}
+h3{font-weight:600}
+body .hero h1{font-size:clamp(1.9rem,7.6vw,3.2rem);line-height:1.15}
+input,select,textarea,button{font-family:inherit}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:13px 26px;min-height:46px;transition:transform .18s,box-shadow .18s,background .18s,border-color .18s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(47,140,255,.35)}
+.btn:active{transform:translateY(0)}
+.btn.ghost:hover{background:rgba(47,140,255,.12);border-color:var(--blue);box-shadow:none}
+.btn.small{padding:9px 18px;min-height:0}
+
+footer:not(.foot2){display:none}
+.foot2{display:block;background:var(--bg2);border-top:1px solid var(--line);padding:48px 0 24px;color:var(--mut);font-size:.95rem}
+.fgrid{display:grid;gap:28px;grid-template-columns:1fr}
+.foot2 h4{color:var(--txt);font-size:.95rem;margin-bottom:12px}
+.foot2 .fgrid a{display:block;padding:5px 0;color:var(--mut)}
+.foot2 .fgrid a:hover{color:var(--blue2)}
+.flogo{font-family:Sora,Inter,sans-serif;font-weight:800;font-size:1.25rem;color:var(--txt);margin-bottom:6px}
+.foot2 .fnote{font-size:.9rem;max-width:36ch}
+.foot2 p{margin-bottom:6px}
+.fbar{margin-top:32px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:flex-start}
+.fbar details{border:0;padding:0}
+.fbar p{margin:0}
+@media(min-width:820px){.fgrid{grid-template-columns:1.4fr 1fr 1fr}}
+
+@media(max-width:600px){
+.wrap{width:88%}
+section{padding:56px 0}
+.hero{padding:44px 0 56px}
+.lead{font-size:1.02rem;line-height:1.75}
+.actions{flex-direction:column;gap:12px}
+.actions .btn{width:100%}
+.card,.plan,.svc{padding:24px}
+.grid,.plans,.svc-grid{gap:18px}
+nav a{padding:12px 0}
+summary{padding:6px 0}
+}
