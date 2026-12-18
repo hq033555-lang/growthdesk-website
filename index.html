@@ -265,6 +265,35 @@
 <p>Privacy: details you send are used only to reply to your inquiry and are never sold or shared.</p>
 <p>Terms: work starts after a written scope is agreed. We do not guarantee specific outcomes such as followers, reach or sales.</p></details></div>
 </div></footer>
-<script>document.getElementById("yr2").textContent=new Date().getFullYear();</script>
+<script>document.getElementById("yr2").textContent=new Date().getFullYear();</script><script>
+(function(){
+var KEY="b71a2f92-4bd1-4678-bcec-0b2a7552c6f1";
+var form=document.getElementById("inquiry");
+if(!form)return;
+var f=form.elements;
+var btn=form.querySelector("button[type=submit]");
+var note=form.querySelector(".note");
+btn.textContent="Send inquiry";
+if(note)note.textContent="We reply by email, usually within one business day.";
+document.addEventListener("submit",function(e){
+if(e.target!==form)return;
+e.preventDefault();e.stopPropagation();
+var data={access_key:KEY,subject:"New GrowthDesk inquiry from "+f["name"].value,from_name:"GrowthDesk website",name:f["name"].value,email:f["email"].value,business:f["business"].value,service:f["service"].value,message:f["message"].value};
+btn.disabled=true;btn.textContent="Sending...";
+fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)})
+.then(function(r){return r.json()})
+.then(function(j){
+if(!j.success)throw new Error("failed");
+form.reset();
+btn.textContent="Sent. Thank you!";
+if(note)note.textContent="Thanks! We received your inquiry and will reply by email within one business day.";
+})
+.catch(function(){
+btn.disabled=false;btn.textContent="Send inquiry";
+window.location.href="mailto:growthdesk.global@gmail.com?subject="+encodeURIComponent("GrowthDesk inquiry from "+data.name)+"&body="+encodeURIComponent("Name: "+data.name+"\nEmail: "+data.email+"\nBusiness: "+data.business+"\nService: "+data.service+"\n\n"+data.message);
+});
+},true);
+})();
+  </script>
 </body>
   </html>
